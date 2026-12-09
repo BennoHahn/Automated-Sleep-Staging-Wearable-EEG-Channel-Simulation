@@ -37,14 +37,14 @@ EXCLUDED_DOD_SUBJECTS: frozenset[str] = frozenset({
 # Shared across all 80 scored subjects (25 DOD-H + 55 DOD-O)
 DREEM_SHARED_EEG_CHANNELS: tuple[str, ...] = (
     "C3-M2",
-    "C4-M1",
     "F3-M2",
     "F3-F4",
     "F3-O1",
     "F4-O2",
 )
-# Present only in DOD-H (25 healthy subjects)
+# Present only in DOD-H (25 healthy subjects; records F4-M1 instead of C4-M1)
 DODH_ONLY_EEG_CHANNELS: tuple[str, ...] = (
+    "F4-M1",
     "FP1-F3",
     "FP1-M2",
     "FP1-O1",
@@ -52,8 +52,9 @@ DODH_ONLY_EEG_CHANNELS: tuple[str, ...] = (
     "FP2-M1",
     "FP2-O2",
 )
-# Present only in DOD-O (55 OSA subjects)
+# Present only in DOD-O (55 OSA subjects; records C4-M1 instead of F4-M1)
 DODO_ONLY_EEG_CHANNELS: tuple[str, ...] = (
+    "C4-M1",
     "O1-M2",
     "O2-M1",
 )
@@ -393,7 +394,7 @@ def read_dreem_h5_recording(
 
     inferred_cohort = _infer_cohort_from_path(Path(h5_path))
     if inferred_cohort is None:
-        if any(ch.startswith("FP") for ch in signals):
+        if any(ch in DODH_ONLY_EEG_CHANNELS for ch in signals):
             inferred_cohort = "dod-h"
         elif any(ch in DODO_ONLY_EEG_CHANNELS for ch in signals):
             inferred_cohort = "dod-o"

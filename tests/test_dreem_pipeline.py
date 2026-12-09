@@ -80,24 +80,26 @@ class TestDreemPipeline(unittest.TestCase):
         with open(PROJECT_ROOT / "configs" / "base_config.yaml", "r", encoding="utf-8") as f:
             self.shhs_cfg = yaml.safe_load(f)
 
-    def test_dreem_configs_cover_all_14_singular_eeg_channels(self) -> None:
+    def test_dreem_configs_cover_all_15_singular_eeg_channels(self) -> None:
         cfgs = load_ablation_configs(PROJECT_ROOT / "configs" / "ablation_channels.yaml", section="dreem_configs")
-        self.assertEqual(len(cfgs), 14)
+        self.assertEqual(len(cfgs), 15)
 
         shared = select_dreem_channel_configs(cfgs, "shared")
         dodh = select_dreem_channel_configs(cfgs, "dodh")
         dodo = select_dreem_channel_configs(cfgs, "dodo")
-        self.assertEqual(len(shared), 6)
-        self.assertEqual(len(dodh), 6)
-        self.assertEqual(len(dodo), 2)
+        self.assertEqual(len(shared), 5)
+        self.assertEqual(len(dodh), 7)
+        self.assertEqual(len(dodo), 3)
+        self.assertIn("dodh_f4_m1", dodh)
+        self.assertIn("dod_c4_m1", dodo)
 
         extracted_names = {
             spec["channels"][0]["name"] for spec in cfgs.values()
         }
         self.assertEqual(extracted_names, set(DREEM_ALL_EEG_CHANNELS))
 
-        by_channel = select_dreem_channel_configs(cfgs, "FP1-F3,C3_M2")
-        self.assertEqual(set(by_channel.keys()), {"dodh_fp1_f3", "dod_c3_m2"})
+        by_channel = select_dreem_channel_configs(cfgs, "FP1-F3,F4_M1,C3_M2")
+        self.assertEqual(set(by_channel.keys()), {"dodh_fp1_f3", "dodh_f4_m1", "dod_c3_m2"})
 
     def test_discovery_excludes_unscored_uuid_and_unit_scaling(self) -> None:
         dodh_chs = (*DREEM_SHARED_EEG_CHANNELS, *DODH_ONLY_EEG_CHANNELS)

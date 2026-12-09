@@ -167,11 +167,11 @@ full_10_20_configs:
 # Dreem Open Datasets (DOD-H + DOD-O): Singular EEG Channel Ablation Configurations
 # ==============================================================================
 # DOD-H (25 healthy, IRBA) + DOD-O (55 scored OSA, Stanford; excludes unscored 5d8e93a5-d26a-436d-bc2c-e9527dc92cbf) = 80 total subjects.
-# Shared EEG derivations across all 80 subjects: C3-M2, C4-M1, F3-M2, F3-F4, F3-O1, F4-O2 (6 channels).
-# DOD-H only (N=25): FP1-F3, FP1-M2, FP1-O1, FP2-F4, FP2-M1, FP2-O2 (6 channels).
-# DOD-O only (N=55): O1-M2, O2-M1 (2 channels).
+# Shared EEG derivations across all 80 subjects: C3-M2, F3-M2, F3-F4, F3-O1, F4-O2 (5 channels).
+# DOD-H only (N=25): F4-M1, FP1-F3, FP1-M2, FP1-O1, FP2-F4, FP2-M1, FP2-O2 (7 channels).
+# DOD-O only (N=55): C4-M1, O1-M2, O2-M1 (3 channels).
 dreem_configs:
-  # --- 6 Shared Singular EEG Channels (Available in DOD-H + DOD-O, N=80) ---
+  # --- 5 Shared Singular EEG Channels (Available in DOD-H + DOD-O, N=80) ---
   dod_c3_m2:
     category: psg_central
     cohort_scope: shared
@@ -179,14 +179,6 @@ dreem_configs:
     description: "DOD Shared Single-EEG (N=80): Central C3-M2"
     channels:
       - {name: C3-M2, op: identity, inputs: [C3-M2]}
-
-  dod_c4_m1:
-    category: psg_central
-    cohort_scope: shared
-    mastoid: true
-    description: "DOD Shared Single-EEG (N=80): Central C4-M1"
-    channels:
-      - {name: C4-M1, op: identity, inputs: [C4-M1]}
 
   dod_f3_m2:
     category: psg_frontal
@@ -220,7 +212,14 @@ dreem_configs:
     channels:
       - {name: F4-O2, op: identity, inputs: [F4-O2]}
 
-  # --- 6 DOD-H-Only Singular EEG Channels (Healthy cohort, N=25) ---
+  # --- 7 DOD-H-Only Singular EEG Channels (Healthy cohort, N=25) ---
+  dodh_f4_m1:
+    category: psg_frontal
+    cohort_scope: dodh_only
+    mastoid: true
+    description: "DOD-H Single-EEG (N=25): Frontal F4-M1 (DOD-H only; DOD-O records C4-M1)"
+    channels:
+      - {name: F4-M1, op: identity, inputs: [F4-M1]}
   dodh_fp1_f3:
     category: forehead_anterior
     cohort_scope: dodh_only
@@ -269,7 +268,15 @@ dreem_configs:
     channels:
       - {name: FP2-O2, op: identity, inputs: [FP2-O2]}
 
-  # --- 2 DOD-O-Only Singular EEG Channels (OSA cohort, N=55) ---
+  # --- 3 DOD-O-Only Singular EEG Channels (OSA cohort, N=55) ---
+  dod_c4_m1:
+    category: psg_central
+    cohort_scope: dodo_only
+    mastoid: true
+    description: "DOD-O Single-EEG (N=55): Central C4-M1 (DOD-O only; DOD-H records F4-M1)"
+    channels:
+      - {name: C4-M1, op: identity, inputs: [C4-M1]}
+
   dodo_o1_m2:
     category: psg_occipital
     cohort_scope: dodo_only
@@ -285,3 +292,98 @@ dreem_configs:
     description: "DOD-O Single-EEG (N=55): Right occipital O2-M1"
     channels:
       - {name: O2-M1, op: identity, inputs: [O2-M1]}
+
+# Wisconsin Sleep Cohort (WSC, NSRR harmonized/): Singular EEG Channel Configurations
+# =================================================================================
+# Healthy-only (nsrr_ahi_hp4u_aasm15 < 5.0), 1 latest healthy visit per unique subject (N=644).
+# Core EEG channels appear across visit1-visit4; extended channels appear primarily in visit3-visit4.
+wsc_configs:
+  # --- Core Singular EEG Channels ---
+  wsc_c3_m2:
+    category: psg_central
+    cohort_scope: core
+    mastoid: true
+    description: "WSC Single-EEG: Central C3-M2 (all visits)"
+    channels:
+      - {name: C3-M2, op: identity, inputs: [C3-M2]}
+
+  wsc_f3_m2:
+    category: psg_frontal
+    cohort_scope: core
+    mastoid: true
+    description: "WSC Single-EEG: Frontal F3-M2 (primarily visit2-visit4)"
+    channels:
+      - {name: F3-M2, op: identity, inputs: [F3-M2]}
+
+  wsc_o1_m2:
+    category: psg_occipital
+    cohort_scope: core
+    mastoid: true
+    description: "WSC Single-EEG: Left occipital O1-M2 (primarily visit2-visit4)"
+    channels:
+      - {name: O1-M2, op: identity, inputs: [O1-M2]}
+
+  wsc_o2_m1:
+    category: psg_occipital
+    cohort_scope: core
+    mastoid: true
+    description: "WSC Single-EEG: Right occipital O2-M1 (primarily visit1-visit2)"
+    channels:
+      - {name: O2-M1, op: identity, inputs: [O2-M1]}
+
+  # --- Extended Singular EEG Channels (visit3-visit4 subsets) ---
+  wsc_fz_m2:
+    category: psg_midline_frontal
+    cohort_scope: extended
+    mastoid: true
+    description: "WSC Single-EEG: Midline frontal Fz-M2 (visit4 subset)"
+    channels:
+      - {name: Fz-M2, op: identity, inputs: [Fz-M2]}
+
+  wsc_cz_m2:
+    category: psg_midline_central
+    cohort_scope: extended
+    mastoid: true
+    description: "WSC Single-EEG: Midline central Cz-M2 (visit4 subset)"
+    channels:
+      - {name: Cz-M2, op: identity, inputs: [Cz-M2]}
+
+  wsc_pz_m2:
+    category: psg_midline_parietal
+    cohort_scope: extended
+    mastoid: true
+    description: "WSC Single-EEG: Midline parietal Pz-M2 (visit4 subset)"
+    channels:
+      - {name: Pz-M2, op: identity, inputs: [Pz-M2]}
+
+  wsc_f4_m2:
+    category: psg_frontal
+    cohort_scope: extended
+    mastoid: true
+    description: "WSC Single-EEG: Right frontal F4-M2 (visit3 subset)"
+    channels:
+      - {name: F4-M2, op: identity, inputs: [F4-M2]}
+
+  wsc_f3_lm:
+    category: psg_frontal_lm
+    cohort_scope: extended
+    mastoid: true
+    description: "WSC Single-EEG: Frontal F3-LM (linked-mastoid subset)"
+    channels:
+      - {name: F3-LM, op: identity, inputs: [F3-LM]}
+
+  wsc_c3_lm:
+    category: psg_central_lm
+    cohort_scope: extended
+    mastoid: true
+    description: "WSC Single-EEG: Central C3-LM (linked-mastoid subset)"
+    channels:
+      - {name: C3-LM, op: identity, inputs: [C3-LM]}
+
+  wsc_o1_lm:
+    category: psg_occipital_lm
+    cohort_scope: extended
+    mastoid: true
+    description: "WSC Single-EEG: Occipital O1-LM (linked-mastoid subset)"
+    channels:
+      - {name: O1-LM, op: identity, inputs: [O1-LM]}

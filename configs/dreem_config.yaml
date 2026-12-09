@@ -29,7 +29,7 @@ cohort_filter:
   healthy_only: false
 
 preprocessing:
-  # Union of all EEG derivations across DOD-H (12) and DOD-O (8) -> 14 canonical names
+  # Union of all EEG derivations across DOD-H (12) and DOD-O (8) -> 15 canonical names
   channels:
     - "C3-M2"
     - "C4-M1"
@@ -37,6 +37,7 @@ preprocessing:
     - "F3-F4"
     - "F3-O1"
     - "F4-O2"
+    - "F4-M1"
     - "FP1-F3"
     - "FP1-M2"
     - "FP1-O1"
