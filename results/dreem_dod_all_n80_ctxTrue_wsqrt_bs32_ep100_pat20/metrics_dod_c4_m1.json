@@ -1,6 +1,6 @@
 {
   "config_name": "dod_c4_m1",
-  "description": "DOD Shared Single-EEG (N=80): Central C4-M1",
+  "description": "DOD-O Single-EEG (N=55): Central C4-M1 (DOD-O only; DOD-H records F4-M1)",
   "category": "psg_central",
   "mastoid": true,
   "n_folds_run": 10,
