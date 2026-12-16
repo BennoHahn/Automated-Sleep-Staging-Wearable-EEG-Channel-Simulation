@@ -1,0 +1,29 @@
+========================================================================================
+TinySleepNet Architecture Summary (in_channels=2, use_context=True)
+========================================================================================
+Layer (type)                 Output Shape             Config / Details          Param #
+----------------------------------------------------------------------------------------
+Input (Epoch Signal)         (640, 2, 3000)           fs=100Hz, C=2                   0
+Conv1d_1 (SamePad)           (640, 128, 500)          k=50, s=6                  12,800
+BatchNorm1d_1 + ReLU         (640, 128, 500)          128 channels                  256
+MaxPool1d_1                  (640, 128, 62)           k=8, s=8                        0
+Dropout_1                    (640, 128, 62)           p=0.5                           0
+Conv1d_2 (SamePad)           (640, 128, 62)           k=8, s=1                  131,072
+BatchNorm1d_2 + ReLU         (640, 128, 62)           128 channels                  256
+Conv1d_3 (SamePad)           (640, 128, 62)           k=8, s=1                  131,072
+BatchNorm1d_3 + ReLU         (640, 128, 62)           128 channels                  256
+Conv1d_4 (SamePad)           (640, 128, 62)           k=8, s=1                  131,072
+BatchNorm1d_4 + ReLU         (640, 128, 62)           128 channels                  256
+MaxPool1d_2                  (640, 128, 15)           k=4, s=4                        0
+Dropout_2                    (640, 128, 15)           p=0.5                           0
+Flatten (CNN Feature f_t)    (640, 1920)              feat_dim=1920                   0
+Reshape to Sequence          (32, 20, 1920)           seq_len=20 (10 min)             0
+LSTM (1-layer unidir.)       (32, 20, 128)            hidden=128              1,049,600
+Dropout_3 (Classifier)       (32, 20, 128)            p=0.5                           0
+Linear (5 AASM Stages)       (32, 20, 5)              Wake, N1, N2, N3, REM         645
+========================================================================================
+Total params          : 1,457,285 (5.56 MB in float32)
+  |- CNN Extractor    : 407,040 (27.9%)
+  +- Classifier Head  : 1,050,245 (72.1%)
+Trainable params      : 1,457,285
+========================================================================================

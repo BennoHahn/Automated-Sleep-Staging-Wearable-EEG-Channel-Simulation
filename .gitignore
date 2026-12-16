@@ -25,6 +25,10 @@ data/processed/
 
 # Temporary dry-run test output (all real training results in results/ ARE tracked & uploaded to GitHub)
 results/dry_run/
+results/**/checkpoints/
+
+# NSRR clinical metadata CSVs (protected under NSRR Data Use Agreement)
+Dataset_Information/*.csv
 
 # OS metadata
 .DS_Store
