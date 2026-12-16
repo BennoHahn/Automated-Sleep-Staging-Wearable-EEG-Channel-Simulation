@@ -1,0 +1,199 @@
+nohup: ignoring input
+==============================================================================
+SHHS1 Full Pipeline Runner | Device: cuda (NVIDIA GB10)
+Configs       : ['single_eeg_c4', 'single_eeg_c3']
+Context LSTM  : True (seq_len=20)
+Class Weights : sqrt | Batch Size: 32
+Max Epochs    : 100 | Early Stopping Patience: 20
+==============================================================================
+
+[Step 1] Selected 1,771 healthy SHHS1 subjects.
+  [Local SHHS1 Mirror Detected] Reading EDFs from /data/shhs/polysomnography/edfs/shhs1 with 8 parallel CPU workers!
+Error preprocessing subject shhs1-200279: /home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-200279.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors); skipping.
+  [  87/1771] shhs1-200279: PREPROCESS ERROR (/home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-200279.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors)) -> skipped.
+Error preprocessing subject shhs1-201115: /home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-201115.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors); skipping.
+  [ 372/1771] shhs1-201115: PREPROCESS ERROR (/home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-201115.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors)) -> skipped.
+Error preprocessing subject shhs1-202248: /home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-202248.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors); skipping.
+  [ 653/1771] shhs1-202248: PREPROCESS ERROR (/home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-202248.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors)) -> skipped.
+Error preprocessing subject shhs1-202308: /home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-202308.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors); skipping.
+  [ 674/1771] shhs1-202308: PREPROCESS ERROR (/home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-202308.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors)) -> skipped.
+Error preprocessing subject shhs1-204217: /home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-204217.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors); skipping.
+  [1278/1771] shhs1-204217: PREPROCESS ERROR (/home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/data/raw/edf/shhs1-204217.edf: the file is not EDF(+) or BDF(+) compliant (it contains format errors)) -> skipped.
+Cohort preprocessing summary: 1766/1771 subjects ready (cached=1766, newly_processed=0, skipped=5).
+  [Cohort Channel Filter] Excluded 28/1766 subjects missing required channels (C3-A2, C4-A1, EOG(L), EOG(R)) -> 1738 complete subjects retained.
+[Step 1] Loaded 1,738 subjects (1,761,352 valid 30s epochs).
+
+[Step 4] Active Results Directory: /home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/results/shhs1_healthy_n1738_ctxTrue_wsqrt_bs32_ep100_pat20
+
+==============================================================================
+Training Config: single_eeg_c4 (1-ch Central EEG C4-A1 (Standard SHHS single-lead PSG, He et al. 2023))
+==============================================================================
+  [single_eeg_c4 | Fold 00] Loaded verified saved result from fold_00.json (best_ep=69, Test ACC=0.841, Kappa=0.783, MCC=0.784, Macro-F1=0.778)
+  [single_eeg_c4 | Fold 01] Loaded verified saved result from fold_01.json (best_ep=50, Test ACC=0.827, Kappa=0.763, MCC=0.764, Macro-F1=0.763)
+  [single_eeg_c4 | Fold 02] Epoch 001/100 | loss=0.8083 | val_acc=0.711 | val_kappa=0.615 | val_macro_f1=0.647 (best=0.647 @ ep 1)
+  [single_eeg_c4 | Fold 02] Epoch 010/100 | loss=0.5280 | val_acc=0.814 | val_kappa=0.748 | val_macro_f1=0.749 (best=0.749 @ ep 10)
+  [single_eeg_c4 | Fold 02] Epoch 020/100 | loss=0.5027 | val_acc=0.811 | val_kappa=0.746 | val_macro_f1=0.748 (best=0.759 @ ep 18)
+  [single_eeg_c4 | Fold 02] Epoch 030/100 | loss=0.4912 | val_acc=0.804 | val_kappa=0.736 | val_macro_f1=0.739 (best=0.759 @ ep 23)
+  [single_eeg_c4 | Fold 02] Epoch 040/100 | loss=0.4824 | val_acc=0.820 | val_kappa=0.757 | val_macro_f1=0.757 (best=0.760 @ ep 38)
+  [single_eeg_c4 | Fold 02] Epoch 050/100 | loss=0.4794 | val_acc=0.824 | val_kappa=0.762 | val_macro_f1=0.759 (best=0.769 @ ep 48)
+  [single_eeg_c4 | Fold 02] Epoch 060/100 | loss=0.4766 | val_acc=0.820 | val_kappa=0.758 | val_macro_f1=0.757 (best=0.769 @ ep 48)
+  [single_eeg_c4 | Fold 02] Early stopping triggered at epoch 68 (best epoch: 48, val_macro_f1=0.7688).
+  -> [single_eeg_c4 | Fold 02 DONE in 4631.4s] Test 174 subjects (shhs1-200034..shhs1-205780): ACC=0.839 | Kappa=0.780 | MCC=0.781 | Macro-F1=0.777
+  [single_eeg_c4 | Fold 03] Epoch 001/100 | loss=0.8081 | val_acc=0.802 | val_kappa=0.727 | val_macro_f1=0.727 (best=0.727 @ ep 1)
+  [single_eeg_c4 | Fold 03] Epoch 010/100 | loss=0.5322 | val_acc=0.817 | val_kappa=0.753 | val_macro_f1=0.756 (best=0.759 @ ep 9)
+  [single_eeg_c4 | Fold 03] Epoch 020/100 | loss=0.5055 | val_acc=0.833 | val_kappa=0.773 | val_macro_f1=0.770 (best=0.777 @ ep 14)
+  [single_eeg_c4 | Fold 03] Epoch 030/100 | loss=0.4946 | val_acc=0.834 | val_kappa=0.774 | val_macro_f1=0.769 (best=0.777 @ ep 14)
+  [single_eeg_c4 | Fold 03] Early stopping triggered at epoch 34 (best epoch: 14, val_macro_f1=0.7767).
+  -> [single_eeg_c4 | Fold 03 DONE in 2297.7s] Test 174 subjects (shhs1-200001..shhs1-205785): ACC=0.828 | Kappa=0.765 | MCC=0.765 | Macro-F1=0.759
+  [single_eeg_c4 | Fold 04] Epoch 001/100 | loss=0.8143 | val_acc=0.746 | val_kappa=0.657 | val_macro_f1=0.683 (best=0.683 @ ep 1)
+  [single_eeg_c4 | Fold 04] Epoch 010/100 | loss=0.5307 | val_acc=0.808 | val_kappa=0.740 | val_macro_f1=0.748 (best=0.768 @ ep 9)
+  [single_eeg_c4 | Fold 04] Epoch 020/100 | loss=0.5051 | val_acc=0.825 | val_kappa=0.762 | val_macro_f1=0.763 (best=0.768 @ ep 9)
+  [single_eeg_c4 | Fold 04] Epoch 030/100 | loss=0.4943 | val_acc=0.826 | val_kappa=0.762 | val_macro_f1=0.760 (best=0.770 @ ep 22)
+  [single_eeg_c4 | Fold 04] Epoch 040/100 | loss=0.4879 | val_acc=0.826 | val_kappa=0.763 | val_macro_f1=0.765 (best=0.772 @ ep 36)
+  [single_eeg_c4 | Fold 04] Epoch 050/100 | loss=0.4830 | val_acc=0.836 | val_kappa=0.776 | val_macro_f1=0.772 (best=0.774 @ ep 48)
+  [single_eeg_c4 | Fold 04] Epoch 060/100 | loss=0.4798 | val_acc=0.828 | val_kappa=0.767 | val_macro_f1=0.765 (best=0.775 @ ep 52)
+  [single_eeg_c4 | Fold 04] Epoch 070/100 | loss=0.4799 | val_acc=0.832 | val_kappa=0.770 | val_macro_f1=0.767 (best=0.775 @ ep 52)
+  [single_eeg_c4 | Fold 04] Early stopping triggered at epoch 72 (best epoch: 52, val_macro_f1=0.7752).
+  -> [single_eeg_c4 | Fold 04 DONE in 4898.4s] Test 174 subjects (shhs1-200033..shhs1-205691): ACC=0.848 | Kappa=0.793 | MCC=0.794 | Macro-F1=0.784
+  [single_eeg_c4 | Fold 05] Epoch 001/100 | loss=0.8128 | val_acc=0.748 | val_kappa=0.663 | val_macro_f1=0.683 (best=0.683 @ ep 1)
+  [single_eeg_c4 | Fold 05] Epoch 010/100 | loss=0.5278 | val_acc=0.809 | val_kappa=0.744 | val_macro_f1=0.743 (best=0.756 @ ep 9)
+  [single_eeg_c4 | Fold 05] Epoch 020/100 | loss=0.5036 | val_acc=0.824 | val_kappa=0.762 | val_macro_f1=0.761 (best=0.770 @ ep 17)
+  [single_eeg_c4 | Fold 05] Epoch 030/100 | loss=0.4924 | val_acc=0.810 | val_kappa=0.744 | val_macro_f1=0.746 (best=0.770 @ ep 17)
+  [single_eeg_c4 | Fold 05] Early stopping triggered at epoch 37 (best epoch: 17, val_macro_f1=0.7698).
+  -> [single_eeg_c4 | Fold 05 DONE in 2530.0s] Test 174 subjects (shhs1-200017..shhs1-205799): ACC=0.834 | Kappa=0.771 | MCC=0.772 | Macro-F1=0.768
+  [single_eeg_c4 | Fold 06] Epoch 001/100 | loss=0.8023 | val_acc=0.718 | val_kappa=0.616 | val_macro_f1=0.649 (best=0.649 @ ep 1)
+  [single_eeg_c4 | Fold 06] Epoch 010/100 | loss=0.5294 | val_acc=0.808 | val_kappa=0.740 | val_macro_f1=0.741 (best=0.751 @ ep 7)
+  [single_eeg_c4 | Fold 06] Epoch 020/100 | loss=0.5028 | val_acc=0.829 | val_kappa=0.766 | val_macro_f1=0.761 (best=0.761 @ ep 20)
+  [single_eeg_c4 | Fold 06] Epoch 030/100 | loss=0.4923 | val_acc=0.835 | val_kappa=0.773 | val_macro_f1=0.764 (best=0.767 @ ep 22)
+  [single_eeg_c4 | Fold 06] Epoch 040/100 | loss=0.4838 | val_acc=0.833 | val_kappa=0.770 | val_macro_f1=0.767 (best=0.768 @ ep 39)
+  [single_eeg_c4 | Fold 06] Epoch 050/100 | loss=0.4788 | val_acc=0.824 | val_kappa=0.762 | val_macro_f1=0.761 (best=0.772 @ ep 49)
+  [single_eeg_c4 | Fold 06] Epoch 060/100 | loss=0.4756 | val_acc=0.826 | val_kappa=0.764 | val_macro_f1=0.763 (best=0.772 @ ep 49)
+  [single_eeg_c4 | Fold 06] Epoch 070/100 | loss=0.4747 | val_acc=0.821 | val_kappa=0.757 | val_macro_f1=0.755 (best=0.773 @ ep 65)
+  [single_eeg_c4 | Fold 06] Epoch 080/100 | loss=0.4714 | val_acc=0.822 | val_kappa=0.759 | val_macro_f1=0.758 (best=0.773 @ ep 65)
+  [single_eeg_c4 | Fold 06] Early stopping triggered at epoch 85 (best epoch: 65, val_macro_f1=0.7725).
+  -> [single_eeg_c4 | Fold 06 DONE in 6173.6s] Test 174 subjects (shhs1-200053..shhs1-205790): ACC=0.843 | Kappa=0.783 | MCC=0.784 | Macro-F1=0.775
+  [single_eeg_c4 | Fold 07] Epoch 001/100 | loss=0.8127 | val_acc=0.761 | val_kappa=0.681 | val_macro_f1=0.694 (best=0.694 @ ep 1)
+  [single_eeg_c4 | Fold 07] Epoch 010/100 | loss=0.5332 | val_acc=0.836 | val_kappa=0.776 | val_macro_f1=0.769 (best=0.769 @ ep 10)
+  [single_eeg_c4 | Fold 07] Epoch 020/100 | loss=0.5068 | val_acc=0.844 | val_kappa=0.787 | val_macro_f1=0.775 (best=0.776 @ ep 19)
+  [single_eeg_c4 | Fold 07] Epoch 030/100 | loss=0.4957 | val_acc=0.840 | val_kappa=0.781 | val_macro_f1=0.772 (best=0.784 @ ep 29)
+  [single_eeg_c4 | Fold 07] Epoch 040/100 | loss=0.4879 | val_acc=0.835 | val_kappa=0.777 | val_macro_f1=0.771 (best=0.784 @ ep 29)
+  [single_eeg_c4 | Fold 07] Epoch 050/100 | loss=0.4824 | val_acc=0.837 | val_kappa=0.779 | val_macro_f1=0.773 (best=0.785 @ ep 48)
+  [single_eeg_c4 | Fold 07] Epoch 060/100 | loss=0.4794 | val_acc=0.835 | val_kappa=0.777 | val_macro_f1=0.771 (best=0.785 @ ep 57)
+  [single_eeg_c4 | Fold 07] Epoch 070/100 | loss=0.4771 | val_acc=0.832 | val_kappa=0.774 | val_macro_f1=0.767 (best=0.785 @ ep 57)
+  [single_eeg_c4 | Fold 07] Early stopping triggered at epoch 77 (best epoch: 57, val_macro_f1=0.7847).
+  -> [single_eeg_c4 | Fold 07 DONE in 5683.1s] Test 174 subjects (shhs1-200010..shhs1-205793): ACC=0.838 | Kappa=0.777 | MCC=0.778 | Macro-F1=0.770
+  [single_eeg_c4 | Fold 08] Epoch 001/100 | loss=0.8127 | val_acc=0.768 | val_kappa=0.689 | val_macro_f1=0.702 (best=0.702 @ ep 1)
+  [single_eeg_c4 | Fold 08] Epoch 010/100 | loss=0.5331 | val_acc=0.811 | val_kappa=0.741 | val_macro_f1=0.741 (best=0.750 @ ep 5)
+  [single_eeg_c4 | Fold 08] Epoch 020/100 | loss=0.5072 | val_acc=0.827 | val_kappa=0.761 | val_macro_f1=0.751 (best=0.768 @ ep 19)
+  [single_eeg_c4 | Fold 08] Epoch 030/100 | loss=0.4960 | val_acc=0.808 | val_kappa=0.743 | val_macro_f1=0.749 (best=0.768 @ ep 19)
+  [single_eeg_c4 | Fold 08] Early stopping triggered at epoch 39 (best epoch: 19, val_macro_f1=0.7680).
+  -> [single_eeg_c4 | Fold 08 DONE in 2941.4s] Test 173 subjects (shhs1-200044..shhs1-205663): ACC=0.851 | Kappa=0.794 | MCC=0.794 | Macro-F1=0.779
+  [single_eeg_c4 | Fold 09] Epoch 001/100 | loss=0.8159 | val_acc=0.748 | val_kappa=0.663 | val_macro_f1=0.690 (best=0.690 @ ep 1)
+  [single_eeg_c4 | Fold 09] Epoch 010/100 | loss=0.5296 | val_acc=0.827 | val_kappa=0.765 | val_macro_f1=0.765 (best=0.765 @ ep 7)
+  [single_eeg_c4 | Fold 09] Epoch 020/100 | loss=0.5045 | val_acc=0.835 | val_kappa=0.774 | val_macro_f1=0.772 (best=0.776 @ ep 18)
+  [single_eeg_c4 | Fold 09] Epoch 030/100 | loss=0.4916 | val_acc=0.842 | val_kappa=0.783 | val_macro_f1=0.778 (best=0.778 @ ep 30)
+  [single_eeg_c4 | Fold 09] Epoch 040/100 | loss=0.4865 | val_acc=0.833 | val_kappa=0.772 | val_macro_f1=0.770 (best=0.778 @ ep 30)
+  [single_eeg_c4 | Fold 09] Epoch 050/100 | loss=0.4794 | val_acc=0.842 | val_kappa=0.784 | val_macro_f1=0.778 (best=0.781 @ ep 42)
+  [single_eeg_c4 | Fold 09] Epoch 060/100 | loss=0.4771 | val_acc=0.846 | val_kappa=0.788 | val_macro_f1=0.781 (best=0.783 @ ep 51)
+  [single_eeg_c4 | Fold 09] Epoch 070/100 | loss=0.4751 | val_acc=0.837 | val_kappa=0.778 | val_macro_f1=0.775 (best=0.783 @ ep 51)
+  [single_eeg_c4 | Fold 09] Early stopping triggered at epoch 71 (best epoch: 51, val_macro_f1=0.7829).
+  -> [single_eeg_c4 | Fold 09 DONE in 5146.7s] Test 173 subjects (shhs1-200019..shhs1-205788): ACC=0.839 | Kappa=0.779 | MCC=0.780 | Macro-F1=0.771
+
+==============================================================================
+Training Config: single_eeg_c3 (1-ch Central EEG C3-A2 (Waters & Clifford 2022 SHHS source channel))
+==============================================================================
+  [single_eeg_c3 | Fold 00] Epoch 001/100 | loss=0.8230 | val_acc=0.749 | val_kappa=0.662 | val_macro_f1=0.683 (best=0.683 @ ep 1)
+  [single_eeg_c3 | Fold 00] Epoch 010/100 | loss=0.5398 | val_acc=0.797 | val_kappa=0.724 | val_macro_f1=0.736 (best=0.737 @ ep 8)
+  [single_eeg_c3 | Fold 00] Epoch 020/100 | loss=0.5106 | val_acc=0.797 | val_kappa=0.725 | val_macro_f1=0.738 (best=0.749 @ ep 15)
+  [single_eeg_c3 | Fold 00] Epoch 030/100 | loss=0.4999 | val_acc=0.787 | val_kappa=0.714 | val_macro_f1=0.730 (best=0.751 @ ep 26)
+  [single_eeg_c3 | Fold 00] Epoch 040/100 | loss=0.4940 | val_acc=0.799 | val_kappa=0.729 | val_macro_f1=0.740 (best=0.751 @ ep 26)
+  [single_eeg_c3 | Fold 00] Epoch 050/100 | loss=0.4891 | val_acc=0.806 | val_kappa=0.737 | val_macro_f1=0.747 (best=0.752 @ ep 46)
+  [single_eeg_c3 | Fold 00] Epoch 060/100 | loss=0.4853 | val_acc=0.812 | val_kappa=0.743 | val_macro_f1=0.748 (best=0.752 @ ep 46)
+  [single_eeg_c3 | Fold 00] Epoch 070/100 | loss=0.4842 | val_acc=0.789 | val_kappa=0.716 | val_macro_f1=0.731 (best=0.753 @ ep 66)
+  [single_eeg_c3 | Fold 00] Epoch 080/100 | loss=0.4821 | val_acc=0.809 | val_kappa=0.740 | val_macro_f1=0.751 (best=0.753 @ ep 66)
+  [single_eeg_c3 | Fold 00] Early stopping triggered at epoch 86 (best epoch: 66, val_macro_f1=0.7530).
+  -> [single_eeg_c3 | Fold 00 DONE in 6185.7s] Test 174 subjects (shhs1-200058..shhs1-205781): ACC=0.827 | Kappa=0.764 | MCC=0.767 | Macro-F1=0.765
+  [single_eeg_c3 | Fold 01] Epoch 001/100 | loss=0.8168 | val_acc=0.744 | val_kappa=0.657 | val_macro_f1=0.680 (best=0.680 @ ep 1)
+  [single_eeg_c3 | Fold 01] Epoch 010/100 | loss=0.5374 | val_acc=0.797 | val_kappa=0.724 | val_macro_f1=0.737 (best=0.739 @ ep 7)
+  [single_eeg_c3 | Fold 01] Epoch 020/100 | loss=0.5112 | val_acc=0.804 | val_kappa=0.734 | val_macro_f1=0.745 (best=0.749 @ ep 16)
+  [single_eeg_c3 | Fold 01] Epoch 030/100 | loss=0.4996 | val_acc=0.815 | val_kappa=0.747 | val_macro_f1=0.753 (best=0.753 @ ep 30)
+  [single_eeg_c3 | Fold 01] Epoch 040/100 | loss=0.4929 | val_acc=0.785 | val_kappa=0.712 | val_macro_f1=0.728 (best=0.753 @ ep 30)
+  [single_eeg_c3 | Fold 01] Epoch 050/100 | loss=0.4861 | val_acc=0.800 | val_kappa=0.731 | val_macro_f1=0.744 (best=0.759 @ ep 44)
+  [single_eeg_c3 | Fold 01] Epoch 060/100 | loss=0.4831 | val_acc=0.804 | val_kappa=0.735 | val_macro_f1=0.744 (best=0.759 @ ep 44)
+  [single_eeg_c3 | Fold 01] Early stopping triggered at epoch 64 (best epoch: 44, val_macro_f1=0.7592).
+  -> [single_eeg_c3 | Fold 01 DONE in 4646.0s] Test 174 subjects (shhs1-200004..shhs1-205797): ACC=0.821 | Kappa=0.754 | MCC=0.754 | Macro-F1=0.757
+  [single_eeg_c3 | Fold 02] Epoch 001/100 | loss=0.8254 | val_acc=0.694 | val_kappa=0.587 | val_macro_f1=0.625 (best=0.625 @ ep 1)
+  [single_eeg_c3 | Fold 02] Epoch 010/100 | loss=0.5438 | val_acc=0.820 | val_kappa=0.755 | val_macro_f1=0.754 (best=0.754 @ ep 10)
+  [single_eeg_c3 | Fold 02] Epoch 020/100 | loss=0.5176 | val_acc=0.797 | val_kappa=0.729 | val_macro_f1=0.739 (best=0.758 @ ep 12)
+  [single_eeg_c3 | Fold 02] Epoch 030/100 | loss=0.5055 | val_acc=0.819 | val_kappa=0.756 | val_macro_f1=0.755 (best=0.758 @ ep 12)
+  [single_eeg_c3 | Fold 02] Epoch 040/100 | loss=0.4962 | val_acc=0.810 | val_kappa=0.745 | val_macro_f1=0.749 (best=0.762 @ ep 32)
+  [single_eeg_c3 | Fold 02] Epoch 050/100 | loss=0.4928 | val_acc=0.823 | val_kappa=0.760 | val_macro_f1=0.755 (best=0.762 @ ep 32)
+  [single_eeg_c3 | Fold 02] Early stopping triggered at epoch 52 (best epoch: 32, val_macro_f1=0.7621).
+  -> [single_eeg_c3 | Fold 02 DONE in 3810.7s] Test 174 subjects (shhs1-200034..shhs1-205780): ACC=0.809 | Kappa=0.740 | MCC=0.742 | Macro-F1=0.748
+  [single_eeg_c3 | Fold 03] Epoch 001/100 | loss=0.8309 | val_acc=0.780 | val_kappa=0.703 | val_macro_f1=0.711 (best=0.711 @ ep 1)
+  [single_eeg_c3 | Fold 03] Epoch 010/100 | loss=0.5504 | val_acc=0.813 | val_kappa=0.748 | val_macro_f1=0.750 (best=0.762 @ ep 9)
+  [single_eeg_c3 | Fold 03] Epoch 020/100 | loss=0.5188 | val_acc=0.821 | val_kappa=0.759 | val_macro_f1=0.763 (best=0.764 @ ep 12)
+  [single_eeg_c3 | Fold 03] Epoch 030/100 | loss=0.5098 | val_acc=0.825 | val_kappa=0.762 | val_macro_f1=0.762 (best=0.773 @ ep 29)
+  [single_eeg_c3 | Fold 03] Epoch 040/100 | loss=0.5020 | val_acc=0.836 | val_kappa=0.776 | val_macro_f1=0.773 (best=0.778 @ ep 31)
+  [single_eeg_c3 | Fold 03] Epoch 050/100 | loss=0.4974 | val_acc=0.820 | val_kappa=0.757 | val_macro_f1=0.759 (best=0.778 @ ep 44)
+  [single_eeg_c3 | Fold 03] Epoch 060/100 | loss=0.4937 | val_acc=0.808 | val_kappa=0.744 | val_macro_f1=0.754 (best=0.778 @ ep 44)
+  [single_eeg_c3 | Fold 03] Early stopping triggered at epoch 64 (best epoch: 44, val_macro_f1=0.7780).
+  -> [single_eeg_c3 | Fold 03 DONE in 4844.1s] Test 174 subjects (shhs1-200001..shhs1-205785): ACC=0.826 | Kappa=0.764 | MCC=0.765 | Macro-F1=0.762
+  [single_eeg_c3 | Fold 04] Epoch 001/100 | loss=0.8377 | val_acc=0.753 | val_kappa=0.666 | val_macro_f1=0.686 (best=0.686 @ ep 1)
+  [single_eeg_c3 | Fold 04] Epoch 010/100 | loss=0.5487 | val_acc=0.828 | val_kappa=0.766 | val_macro_f1=0.763 (best=0.765 @ ep 9)
+  [single_eeg_c3 | Fold 04] Epoch 020/100 | loss=0.5237 | val_acc=0.819 | val_kappa=0.755 | val_macro_f1=0.756 (best=0.771 @ ep 18)
+  [single_eeg_c3 | Fold 04] Epoch 030/100 | loss=0.5112 | val_acc=0.836 | val_kappa=0.777 | val_macro_f1=0.774 (best=0.774 @ ep 30)
+  [single_eeg_c3 | Fold 04] Epoch 040/100 | loss=0.5036 | val_acc=0.832 | val_kappa=0.772 | val_macro_f1=0.770 (best=0.780 @ ep 34)
+  [single_eeg_c3 | Fold 04] Epoch 050/100 | loss=0.4999 | val_acc=0.837 | val_kappa=0.776 | val_macro_f1=0.773 (best=0.780 @ ep 34)
+  [single_eeg_c3 | Fold 04] Epoch 060/100 | loss=0.4962 | val_acc=0.820 | val_kappa=0.757 | val_macro_f1=0.758 (best=0.783 @ ep 52)
+  [single_eeg_c3 | Fold 04] Epoch 070/100 | loss=0.4962 | val_acc=0.822 | val_kappa=0.760 | val_macro_f1=0.760 (best=0.783 @ ep 52)
+  [single_eeg_c3 | Fold 04] Early stopping triggered at epoch 72 (best epoch: 52, val_macro_f1=0.7832).
+  -> [single_eeg_c3 | Fold 04 DONE in 5496.5s] Test 174 subjects (shhs1-200033..shhs1-205691): ACC=0.851 | Kappa=0.794 | MCC=0.794 | Macro-F1=0.785
+  [single_eeg_c3 | Fold 05] Epoch 001/100 | loss=0.8377 | val_acc=0.715 | val_kappa=0.622 | val_macro_f1=0.648 (best=0.648 @ ep 1)
+  [single_eeg_c3 | Fold 05] Epoch 010/100 | loss=0.5487 | val_acc=0.808 | val_kappa=0.738 | val_macro_f1=0.736 (best=0.744 @ ep 8)
+  [single_eeg_c3 | Fold 05] Epoch 020/100 | loss=0.5206 | val_acc=0.786 | val_kappa=0.714 | val_macro_f1=0.725 (best=0.753 @ ep 17)
+  [single_eeg_c3 | Fold 05] Epoch 030/100 | loss=0.5101 | val_acc=0.818 | val_kappa=0.753 | val_macro_f1=0.751 (best=0.753 @ ep 17)
+  [single_eeg_c3 | Fold 05] Epoch 040/100 | loss=0.5007 | val_acc=0.787 | val_kappa=0.716 | val_macro_f1=0.726 (best=0.761 @ ep 36)
+  [single_eeg_c3 | Fold 05] Epoch 050/100 | loss=0.4966 | val_acc=0.798 | val_kappa=0.730 | val_macro_f1=0.734 (best=0.761 @ ep 36)
+  [single_eeg_c3 | Fold 05] Early stopping triggered at epoch 56 (best epoch: 36, val_macro_f1=0.7608).
+  -> [single_eeg_c3 | Fold 05 DONE in 4232.8s] Test 174 subjects (shhs1-200017..shhs1-205799): ACC=0.840 | Kappa=0.780 | MCC=0.782 | Macro-F1=0.775
+  [single_eeg_c3 | Fold 06] Epoch 001/100 | loss=0.8240 | val_acc=0.741 | val_kappa=0.650 | val_macro_f1=0.672 (best=0.672 @ ep 1)
+  [single_eeg_c3 | Fold 06] Epoch 010/100 | loss=0.5462 | val_acc=0.781 | val_kappa=0.706 | val_macro_f1=0.717 (best=0.742 @ ep 7)
+  [single_eeg_c3 | Fold 06] Epoch 020/100 | loss=0.5173 | val_acc=0.810 | val_kappa=0.742 | val_macro_f1=0.743 (best=0.745 @ ep 14)
+  [single_eeg_c3 | Fold 06] Epoch 030/100 | loss=0.5047 | val_acc=0.812 | val_kappa=0.743 | val_macro_f1=0.745 (best=0.749 @ ep 25)
+  [single_eeg_c3 | Fold 06] Epoch 040/100 | loss=0.4974 | val_acc=0.808 | val_kappa=0.741 | val_macro_f1=0.747 (best=0.760 @ ep 39)
+  [single_eeg_c3 | Fold 06] Epoch 050/100 | loss=0.4940 | val_acc=0.811 | val_kappa=0.744 | val_macro_f1=0.748 (best=0.760 @ ep 39)
+  [single_eeg_c3 | Fold 06] Early stopping triggered at epoch 59 (best epoch: 39, val_macro_f1=0.7597).
+  -> [single_eeg_c3 | Fold 06 DONE in 4471.8s] Test 174 subjects (shhs1-200053..shhs1-205790): ACC=0.831 | Kappa=0.768 | MCC=0.769 | Macro-F1=0.762
+  [single_eeg_c3 | Fold 07] Epoch 001/100 | loss=0.8379 | val_acc=0.769 | val_kappa=0.691 | val_macro_f1=0.705 (best=0.705 @ ep 1)
+  [single_eeg_c3 | Fold 07] Epoch 010/100 | loss=0.5496 | val_acc=0.839 | val_kappa=0.782 | val_macro_f1=0.776 (best=0.776 @ ep 10)
+  [single_eeg_c3 | Fold 07] Epoch 020/100 | loss=0.5222 | val_acc=0.826 | val_kappa=0.766 | val_macro_f1=0.765 (best=0.785 @ ep 18)
+  [single_eeg_c3 | Fold 07] Epoch 030/100 | loss=0.5127 | val_acc=0.855 | val_kappa=0.802 | val_macro_f1=0.790 (best=0.790 @ ep 30)
+  [single_eeg_c3 | Fold 07] Epoch 040/100 | loss=0.5022 | val_acc=0.811 | val_kappa=0.748 | val_macro_f1=0.754 (best=0.790 @ ep 30)
+  [single_eeg_c3 | Fold 07] Epoch 050/100 | loss=0.4987 | val_acc=0.838 | val_kappa=0.781 | val_macro_f1=0.776 (best=0.790 @ ep 30)
+  [single_eeg_c3 | Fold 07] Early stopping triggered at epoch 50 (best epoch: 30, val_macro_f1=0.7902).
+  -> [single_eeg_c3 | Fold 07 DONE in 3571.2s] Test 174 subjects (shhs1-200010..shhs1-205793): ACC=0.826 | Kappa=0.760 | MCC=0.762 | Macro-F1=0.759
+  [single_eeg_c3 | Fold 08] Epoch 001/100 | loss=0.8319 | val_acc=0.745 | val_kappa=0.653 | val_macro_f1=0.674 (best=0.674 @ ep 1)
+  [single_eeg_c3 | Fold 08] Epoch 010/100 | loss=0.5492 | val_acc=0.770 | val_kappa=0.691 | val_macro_f1=0.709 (best=0.725 @ ep 8)
+  [single_eeg_c3 | Fold 08] Epoch 020/100 | loss=0.5218 | val_acc=0.808 | val_kappa=0.738 | val_macro_f1=0.741 (best=0.742 @ ep 16)
+  [single_eeg_c3 | Fold 08] Epoch 030/100 | loss=0.5090 | val_acc=0.778 | val_kappa=0.703 | val_macro_f1=0.723 (best=0.742 @ ep 16)
+  [single_eeg_c3 | Fold 08] Early stopping triggered at epoch 36 (best epoch: 16, val_macro_f1=0.7422).
+  -> [single_eeg_c3 | Fold 08 DONE in 2689.6s] Test 173 subjects (shhs1-200044..shhs1-205663): ACC=0.850 | Kappa=0.794 | MCC=0.794 | Macro-F1=0.784
+  [single_eeg_c3 | Fold 09] Epoch 001/100 | loss=0.8255 | val_acc=0.739 | val_kappa=0.649 | val_macro_f1=0.677 (best=0.677 @ ep 1)
+  [single_eeg_c3 | Fold 09] Epoch 010/100 | loss=0.5385 | val_acc=0.802 | val_kappa=0.732 | val_macro_f1=0.745 (best=0.750 @ ep 8)
+  [single_eeg_c3 | Fold 09] Epoch 020/100 | loss=0.5128 | val_acc=0.816 | val_kappa=0.750 | val_macro_f1=0.756 (best=0.760 @ ep 18)
+  [single_eeg_c3 | Fold 09] Epoch 030/100 | loss=0.5018 | val_acc=0.828 | val_kappa=0.764 | val_macro_f1=0.764 (best=0.764 @ ep 30)
+  [single_eeg_c3 | Fold 09] Epoch 040/100 | loss=0.4939 | val_acc=0.815 | val_kappa=0.749 | val_macro_f1=0.758 (best=0.764 @ ep 30)
+  [single_eeg_c3 | Fold 09] Epoch 050/100 | loss=0.4891 | val_acc=0.825 | val_kappa=0.761 | val_macro_f1=0.763 (best=0.765 @ ep 49)
+  [single_eeg_c3 | Fold 09] Epoch 060/100 | loss=0.4857 | val_acc=0.823 | val_kappa=0.759 | val_macro_f1=0.763 (best=0.765 @ ep 49)
+  [single_eeg_c3 | Fold 09] Epoch 070/100 | loss=0.4836 | val_acc=0.819 | val_kappa=0.754 | val_macro_f1=0.759 (best=0.765 @ ep 66)
+  [single_eeg_c3 | Fold 09] Epoch 080/100 | loss=0.4798 | val_acc=0.793 | val_kappa=0.723 | val_macro_f1=0.734 (best=0.768 @ ep 76)
+  [single_eeg_c3 | Fold 09] Epoch 090/100 | loss=0.4805 | val_acc=0.827 | val_kappa=0.764 | val_macro_f1=0.767 (best=0.769 @ ep 86)
+  [single_eeg_c3 | Fold 09] Epoch 100/100 | loss=0.4787 | val_acc=0.819 | val_kappa=0.755 | val_macro_f1=0.761 (best=0.770 @ ep 96)
+  -> [single_eeg_c3 | Fold 09 DONE in 6955.3s] Test 173 subjects (shhs1-200019..shhs1-205788): ACC=0.814 | Kappa=0.746 | MCC=0.748 | Macro-F1=0.750
+
+[Step 5] Saved Summary CSV to /home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/results/shhs1_healthy_n1738_ctxTrue_wsqrt_bs32_ep100_pat20/ablation_summary_10fold.csv
+       Config ACC (mean±sd) Kappa (mean±sd) MCC (mean±sd) Macro-F1 (mean±sd) Weighted-F1 (mean±sd)  Pooled_Kappa  Pooled_MCC  Pooled_Macro_F1  F1_Wake  F1_N1  F1_N2  F1_N3  F1_REM
+single_eeg_c4 0.839 ± 0.007   0.779 ± 0.010 0.780 ± 0.010      0.772 ± 0.007         0.842 ± 0.007        0.7787      0.7795           0.7725   0.9176 0.4767 0.8412 0.7854  0.8414
+single_eeg_c3 0.829 ± 0.013   0.766 ± 0.017 0.768 ± 0.017      0.765 ± 0.012         0.832 ± 0.013        0.7662      0.7675           0.7645   0.9090 0.4717 0.8287 0.7797  0.8334
+[Step 5] Saved confusion matrix, clinical agreement CSV, hypnogram & Bland-Altman plots to /home/uclab-guest-thesis/Documents/Benno_Hahn_BT_26WS/Thesis_Benno_Hahn/Automated-Sleep-Staging-Wearable-EEG-Channel-Simulation/results/shhs1_healthy_n1738_ctxTrue_wsqrt_bs32_ep100_pat20/figures
